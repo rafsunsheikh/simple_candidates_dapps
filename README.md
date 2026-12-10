@@ -235,7 +235,7 @@ Project link: [https://github.com/rafsunsheikh/simple_candidates_dapps][repo-url
 
 ## Licence
 
-This repository does not have a licence file yet. Until one is added, the default copyright rules apply to the code written for it. The bundled libraries keep their own licences, listed above.
+The code written for this project is released under the MIT licence; see [LICENSE](LICENSE). The bundled libraries keep their own licences, listed above.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
