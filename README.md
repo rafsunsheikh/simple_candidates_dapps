@@ -15,6 +15,8 @@
     <br /><br />
     <a href="https://rafsunsheikh116.medium.com/new-to-blockchain-development-build-your-first-dapps-in-under-20-minutes-1f2f392d50fe">Read the Tutorial</a>
     &middot;
+    <a href="https://rafsunsheikh.github.io/simple_candidates_dapps/">Project page</a>
+    &middot;
     <a href="https://github.com/rafsunsheikh/simple_candidates_dapps/issues">Report Bug</a>
     &middot;
     <a href="https://github.com/rafsunsheikh/simple_candidates_dapps/issues">Request Feature</a>
@@ -37,11 +39,13 @@
       </ul>
     </li>
     <li><a href="#usage">Usage</a></li>
+    <li><a href="#does-it-still-work">Does It Still Work?</a></li>
     <li><a href="#project-structure">Project Structure</a></li>
     <li><a href="#related-project">Related Project</a></li>
     <li><a href="#contributing">Contributing</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="#acknowledgments">Acknowledgments</a></li>
+    <li><a href="#licence">Licence</a></li>
   </ol>
 </details>
 
@@ -57,6 +61,10 @@ You will:
 * see how [web3.js][web3-url] connects a web page to the blockchain.
 
 You only need a basic idea of what a blockchain, Ethereum and JavaScript are. The [tutorial][blog-url] walks through every step with screenshots.
+
+Project page: https://rafsunsheikh.github.io/simple_candidates_dapps/
+
+Everything here runs on your own computer against a local test chain. There is no live deployment, and the page cannot work on a public website because it needs Ganache running on your machine.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -125,6 +133,7 @@ Install these first:
    1. Open [Remix IDE][remix-url].
    2. Create a new Solidity file and paste in the code from `contracts/Election.sol`.
    3. Compile it with a `0.4.x` compiler. The tutorial uses `0.4.2`. Newer `0.5` and later compilers will not accept this contract, because it uses the old style of constructor.
+      If you would rather use a current compiler, paste `contracts/ElectionModern.sol` instead. It is the same contract in `0.8` syntax. Before you deploy it to Ganache, open **Advanced Configurations** in Remix and set the **EVM version** to `shanghai`. Current compilers target a newer EVM by default, and Ganache 7 then fails with `invalid opcode`.
    4. Deploy it:
       * Choose **Custom - External HTTP Provider** as the environment.
       * Connect to the Ganache RPC server, `http://127.0.0.1:7545`.
@@ -149,12 +158,32 @@ Reload the page to see the updated name.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
+## Does It Still Work?
+
+Yes, with the right compiler. This was checked on 10 December 2026 on a local chain only, with no real keys:
+
+| What | Version | Result |
+| --- | --- | --- |
+| `Election.sol` with solc | 0.4.26 | Compiles, with one warning about the old constructor style |
+| `Election.sol` with solc | 0.8.39 and 0.9.0 | Refused: wrong pragma, old constructor, missing `memory` on the string parameter |
+| `ElectionModern.sol` with solc, default EVM target (`osaka`) | 0.8.39 and 0.9.0 | Compiles, but Ganache 7.9.2 fails with `invalid opcode` |
+| `ElectionModern.sol` with solc, EVM target `shanghai` | 0.8.39 and 0.9.0 | Compiles and runs on Ganache 7.9.2 |
+| `index.html` (web3.js 0.19) against Ganache 7.9.2 on port 7545 | Chromium through Playwright | Shows `Candidate 1`; after typing `Candidate 2`, pressing **Add Candidate** and reloading, shows `Candidate 2`. No console errors. |
+
+Ganache was started with `npx ganache --port 7545 --wallet.deterministic`, so the page signed with Ganache's well-known first test account. Those test accounts are public and must never hold real funds.
+
+The page does not update by itself after you press **Add Candidate**. Reload it to see the new name.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ## Project Structure
 
 ```
 .
 ├── contracts/
-│   └── Election.sol      # Solidity smart contract
+│   ├── Election.sol        # Solidity smart contract (0.4.x, as in the tutorial)
+│   └── ElectionModern.sol  # The same contract for 0.8 and later compilers
+├── docs/                 # Project page (GitHub Pages)
 ├── css/                  # Bootstrap 3 styles
 ├── fonts/                # Bootstrap icon fonts
 ├── js/
@@ -202,6 +231,11 @@ Project link: [https://github.com/rafsunsheikh/simple_candidates_dapps][repo-url
 ## Acknowledgments
 
 * Inspired by the Dapp University YouTube tutorial. Watch their [video](https://www.youtube.com/watch?v=KkZ6iYnSDRw) for more background.
+* Bundled libraries: [Bootstrap 3.3.7](https://getbootstrap.com/docs/3.3/) (MIT licence), [web3.js 0.19.0](https://github.com/web3/web3.js) (LGPL-3.0 licence) and the Glyphicons Halflings font that ships with Bootstrap. jQuery 1.12.4 (MIT licence) is loaded from Google's CDN.
+
+## Licence
+
+The code written for this project is released under the MIT licence; see [LICENSE](LICENSE). The bundled libraries keep their own licences, listed above.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
